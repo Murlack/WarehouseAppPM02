@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="WarehouseApp/WarehouseApp.csproj" />
+  <Project Path="TestWarehouseLib/TestWarehouseLib.csproj" />
+  <Project Path="WarehouseApp/ServiceApp.csproj" />
+  <Project Path="WarehouseLib/WarehouseLib.csproj" />
 </Solution>

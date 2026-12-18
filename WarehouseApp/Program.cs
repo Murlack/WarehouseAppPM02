@@ -1,4 +1,4 @@
-﻿namespace WarehouseApp
+﻿namespace ServiceApp
 {
     internal class Program
     {
