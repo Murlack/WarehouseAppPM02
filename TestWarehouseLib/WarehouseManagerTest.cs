@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using WarehouseLib;
 
 namespace TestWarehouseLib
 {
@@ -10,12 +11,77 @@ namespace TestWarehouseLib
         [SetUp]
         public void Setup()
         {
+            Console.WriteLine("Setup()");
+        }
+        [TearDown]
+        public void Teardown()
+        {
+            Console.WriteLine("Teardown()");
         }
 
         [Test]
-        public void Test1()
+        public void CheckAvailability_WarehouseManager_true()
         {
-            Assert.Pass();
+            //Arrange
+            int id = 0;
+            string name = "banana";
+            int quantityInStock = 1000;
+            decimal price = 120.54m;
+            
+            List<SparePart> spareParts = new List<SparePart>();
+            spareParts.Add(new SparePart(
+                    id:id,
+                    name: name,
+                    quantityInStock: quantityInStock,
+                    price: price
+                ));
+            WarehouseManager warehouseManager = new (spareParts);
+
+            Console.WriteLine($"CheckAvailability_WarehouseManager_true\n" +
+                $"id:{id};\n" +
+                $"name:{name};\n" +
+                $"quantityInStock:{quantityInStock};\n" +
+                $"price:{price};");
+
+            //Act
+
+            bool result = warehouseManager.CheckAvailability(id,quantityInStock);
+
+            //Assert
+
+            Assert.That( result, Is.True );
+        }
+        [Test]
+        public void CheckAvailability_WarehouseManager_false()
+        {
+            //Arrange
+            int id = 0;
+            string name = "banana";
+            int quantityInStock = 1000;
+            decimal price = 120.54m;
+
+            List<SparePart> spareParts = new List<SparePart>();
+            spareParts.Add(new SparePart(
+                    id: id,
+                    name: name,
+                    quantityInStock: quantityInStock,
+                    price: price
+                ));
+            WarehouseManager warehouseManager = new(spareParts);
+
+            Console.WriteLine($"CheckAvailability_WarehouseManager_true\n" +
+                $"id:{id};\n" +
+                $"name:{name};\n" +
+                $"quantityInStock:{quantityInStock};\n" +
+                $"price:{price};");
+
+            //Act
+
+            bool result = warehouseManager.CheckAvailability(id, quantityInStock + 50);
+
+            //Assert
+
+            Assert.That(result, Is.False);
         }
     }
 }

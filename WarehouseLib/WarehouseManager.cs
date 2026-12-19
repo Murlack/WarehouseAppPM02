@@ -4,14 +4,15 @@ using System.Text;
 
 namespace WarehouseLib
 {
-    internal class WarehouseManager : IWarehouseService
+    public class WarehouseManager : IWarehouseService
     {
         private List<SparePart> SpareParts;
+        private int DefaultCount = 5;
         public WarehouseManager()
         {
             SpareParts = new List<SparePart>();
 
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < DefaultCount; i++)
             {
                 try
                 {
