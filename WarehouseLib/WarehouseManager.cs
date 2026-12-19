@@ -13,12 +13,19 @@ namespace WarehouseLib
 
             for (int i = 0; i < 5; i++)
             {
-                SpareParts.Add(new SparePart(
-                    id: i,
-                    name: "default_" + i,
-                    quantityInStock: 100,
-                    price: 500.5m
-                ));
+                try
+                {
+                    SpareParts.Add(new SparePart(
+                        id: i,
+                        name: "default_" + i,
+                        quantityInStock: 100,
+                        price: 500.5m * i
+                    ));
+                }
+                catch (Exception ex)
+                { 
+                    Console.WriteLine(ex.Message);
+                }
             }
         }
 
@@ -30,7 +37,7 @@ namespace WarehouseLib
         public bool CheckAvailability(int partId, int requiredCount)
         {
             return SpareParts.Exists((SparePart item)=>
-            item.Id == partId && item.QuantityInStock >= requiredCount
+                item.Id == partId && item.QuantityInStock >= requiredCount
             );
         }
 
