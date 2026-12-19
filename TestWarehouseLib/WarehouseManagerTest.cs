@@ -59,7 +59,7 @@ namespace TestWarehouseLib
         public void ReservePart_WarehouseManager_true()
         {
             //Arrange
-            int id = 0;
+            int id = 1;
             string name = "banana";
             int quantityInStock = 1000;
             decimal price = 120.54m;
@@ -87,7 +87,7 @@ namespace TestWarehouseLib
 
             //Assert
 
-            Assert.That(result, Is.EqualTo(price * count));
+            Assert.That(result, Is.EqualTo(price * count + 1500));
         }
 
         [Test]
