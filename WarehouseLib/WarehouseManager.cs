@@ -6,11 +6,11 @@ namespace WarehouseLib
 {
     public class WarehouseManager : IWarehouseService
     {
-        private List<SparePart> SpareParts;
-        private int DefaultCount = 5;
+        readonly List<SparePart> SpareParts;
+        readonly int DefaultCount = 5;
         public WarehouseManager()
         {
-            SpareParts = new List<SparePart>();
+            SpareParts = new ();
 
             for (int i = 0; i < DefaultCount; i++)
             {
@@ -33,6 +33,11 @@ namespace WarehouseLib
         public WarehouseManager(List<SparePart> spareParts)
         {
             SpareParts = spareParts;
+        }
+
+        public SparePart GetSparePartItem(int id)
+        {
+            return SpareParts.Find((SparePart item)=> item.Id == id);
         }
 
         public bool CheckAvailability(int partId, int requiredCount)
@@ -59,6 +64,7 @@ namespace WarehouseLib
             if (sparePart != null)
             {
                 SpareParts.Remove(sparePart);
+
                 return sparePart.Price * count;
             }
 
