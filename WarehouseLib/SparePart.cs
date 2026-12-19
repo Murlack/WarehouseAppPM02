@@ -67,6 +67,7 @@
         public SparePart(int id,string name, int quantityInStock, decimal price)
         {
             Id = id;
+            Name = name;
             QuantityInStock = quantityInStock;
             Price = price;
         }

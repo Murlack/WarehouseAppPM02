@@ -29,7 +29,7 @@ namespace TestWarehouseLib
                 $"id:{id};\n" +
                 $"name:{name};\n" +
                 $"quantityInStock:{quantityInStock};\n" +
-                $"price:{price};\n");
+                $"price:{price};");
 
             SparePart sparePart = new SparePart(
                 id:id,
