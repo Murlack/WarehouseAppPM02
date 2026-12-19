@@ -13,40 +13,46 @@ namespace ServiceApp
             Manager = new();
             OrderCounter = 0;
 
+            CreateOrder(1,20);
+            CreateOrder(1,20);
             CreateOrder(0,20);
-            CreateOrder(0,25);
+            CreateOrder(0,20);
+            CreateOrder(0,20);
+            CreateOrder(0,20);
         }
         static void CreateOrder(int partId, int requiredCount)
         {
             try {
                 if (Manager.CheckAvailability(partId, requiredCount))
                 {
-                    SparePart? item = Manager.GetSparePartItem(partId);
-
                     RepairOrders.Add(new RepairOrder(
                         orderId: OrderCounter++,
-                        deviceName: item.Name,
+                        deviceName: Manager.GetSparePartItem(partId).Name,
                         partId: partId,
                         partCount: requiredCount,
-                        totalCost: Manager.ReservePart(partId, requiredCount) + 1500,
+                        totalCost: Manager.ReservePart(partId, requiredCount),
                         status: Statuses.in_the_assembly
-                        ));
+                        )
+                    );
                 }
                 else
                 {
                     RepairOrders.Add(new RepairOrder(
                         orderId: OrderCounter++,
-                        deviceName: "по умолчанию",
+                        deviceName: "на поставку",
                         partId: partId,
                         partCount: requiredCount,
-                        totalCost: Manager.ReservePart(partId, requiredCount),
-                        status: Statuses.in_the_assembly
-                        ));
+                        totalCost: 0,
+                        status: Statuses.It_is_awaiting_delivery
+                        )
+                    );
                 }
             }
             catch (Exception ex)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ex.Message);
+                Console.ResetColor();
             }
         }
     }

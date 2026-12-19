@@ -12,21 +12,14 @@ namespace WarehouseLib
         {
             SpareParts = new ();
 
-            for (int i = 0; i < DefaultCount; i++)
+            for (int i = 1; i < DefaultCount; i++)
             {
-                try
-                {
-                    SpareParts.Add(new SparePart(
-                        id: i,
-                        name: "default_" + i,
-                        quantityInStock: 100,
-                        price: 500.5m * i
-                    ));
-                }
-                catch (Exception ex)
-                { 
-                    Console.WriteLine(ex.Message);
-                }
+                SpareParts.Add(new SparePart(
+                       id: i,
+                       name: "default_" + i,
+                       quantityInStock: 100,
+                       price: 500.5m * i
+                   ));
             }
         }
 
@@ -35,40 +28,34 @@ namespace WarehouseLib
             SpareParts = spareParts;
         }
 
-        public SparePart GetSparePartItem(int id)
+        public SparePart GetSparePartItem(int partId)
         {
-            return SpareParts.Find((SparePart item)=> item.Id == id);
+            if (partId < 0)
+            {
+                throw new PartNotFoundException($"{GetSparePartItem} partId:{partId}");
+            }
+
+            return SpareParts.Find((SparePart item)=> item.Id == partId);
         }
 
         public bool CheckAvailability(int partId, int requiredCount)
         {
-            return SpareParts.Exists((SparePart item)=>
-                item.Id == partId && item.QuantityInStock >= requiredCount
-            );
+            return SpareParts.Exists((SparePart item) => item.Id == partId && item.QuantityInStock >= requiredCount);
         }
 
         public decimal ReservePart(int partId, int count)
         {
-            decimal num = 0;
+            SparePart? sparePart = SpareParts.Find((SparePart item) => (item.Id == partId) ? true : false);
 
-            SparePart? sparePart = SpareParts.Find((SparePart item) =>
+            int index = SpareParts.IndexOf(sparePart);
+
+            if (SpareParts[index].QuantityInStock >= count)
             {
-                if (item.Id == partId)
-                {
-                    num = item.Price * count;
-                    return true;
-                }
-                return false;
-            });
-
-            if (sparePart != null)
-            {
-                SpareParts.Remove(sparePart);
-
-                return sparePart.Price * count;
+                SpareParts[index].QuantityInStock -= count;
+                return SpareParts[index].Price * count + 1500;
             }
 
-            return -1;
+            throw new PartNotFoundException($"PartNotFoundException ReservePart() partId: {partId}, count:{count}");
         }
     }
 }

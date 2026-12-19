@@ -20,6 +20,10 @@ namespace ServiceApp
             PartCount = partCount;
             TotalCost = totalCost;
             Status = status;
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"Заказ оформлен\nOrderId:{OrderId};\nDeviceName:{DeviceName};\nPartId:{PartId};\nPartCount:{PartCount};\nTotalCost:{TotalCost}\nStatus:{Status}\n");
+            Console.ResetColor();
         }
     }
 }
