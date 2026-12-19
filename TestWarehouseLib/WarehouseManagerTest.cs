@@ -1,6 +1,11 @@
-﻿namespace TestWarehouseLib
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace TestWarehouseLib
 {
-    public class Tests
+    [TestFixture]
+    internal class WarehouseManagerTest
     {
         [SetUp]
         public void Setup()
