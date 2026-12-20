@@ -42,6 +42,10 @@ namespace WarehouseLib
         {
             return SpareParts.Exists((SparePart item) => item.Id == partId && item.QuantityInStock >= requiredCount);
         }
+        public bool CheckId(int Id)
+        {
+            return SpareParts.Exists((SparePart item) => item.Id == Id);
+        }
 
         public decimal ReservePart(int partId, int count)
         {
@@ -49,13 +53,16 @@ namespace WarehouseLib
 
             int index = SpareParts.IndexOf(sparePart);
 
-            if (SpareParts[index].QuantityInStock >= count)
+            if (index > -1)
             {
-                SpareParts[index].QuantityInStock -= count;
-                return SpareParts[index].Price * count + 1500;
+                if (SpareParts[index].QuantityInStock >= count)
+                {
+                    SpareParts[index].QuantityInStock -= count;
+                    return SpareParts[index].Price * count + 1500;
+                }
             }
 
-            throw new PartNotFoundException($"PartNotFoundException ReservePart() partId: {partId}, count:{count}");
+            return 0;
         }
     }
 }

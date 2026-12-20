@@ -48,11 +48,11 @@ namespace TestWarehouseLib
 
             //Act
 
-            decimal result = warehouseManager.ReservePart(-1, 100);
+            decimal result = warehouseManager.ReservePart(1, 100);
 
             //Assert
 
-            Assert.That(result, Is.EqualTo(-1));
+            Assert.That(result, Is.EqualTo(0));
         }
 
         [Test]

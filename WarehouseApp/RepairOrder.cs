@@ -21,9 +21,17 @@ namespace ServiceApp
             TotalCost = totalCost;
             Status = status;
 
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"Заказ оформлен\nOrderId:{OrderId};\nDeviceName:{DeviceName};\nPartId:{PartId};\nPartCount:{PartCount};\nTotalCost:{TotalCost}\nStatus:{Status}\n");
-            Console.ResetColor();
+            if (Status == Statuses.in_the_assembly)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"Заказ оформлен\nOrderId:{OrderId};\nDeviceName:{DeviceName};\nPartId:{PartId};\nPartCount:{PartCount};\nTotalCost:{TotalCost}\nStatus:{Status}\n");
+                Console.ResetColor();
+            }
+            else {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine($"Заказ оформлен\nOrderId:{OrderId};\nDeviceName:{DeviceName};\nPartId:{PartId};\nPartCount:{PartCount};\nTotalCost:{TotalCost}\nStatus:{Status}\n");
+                Console.ResetColor();
+            }
         }
     }
 }

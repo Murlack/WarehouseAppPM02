@@ -39,7 +39,7 @@
                 return _quantityInStock;
             }
             set {
-                if (value >= 10)
+                if (value >= 0)
                 {
                     _quantityInStock = value;
                 }
