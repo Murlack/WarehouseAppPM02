@@ -1,6 +1,7 @@
 # WarehouseAppPM02
 ## Задание для экзамена ПМ02 КАТТ
 
+## Работа с Git
 1. Базовая конфигурация
 ```bash
 git config --global user.name "Ваше Имя"
