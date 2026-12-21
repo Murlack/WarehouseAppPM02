@@ -2,11 +2,11 @@
 ## Задание для экзамена ПМ02 КАТТ
 
 1. Базовая конфигурация
-bash
+```bash
 git config --global user.name "Ваше Имя"
 git config --global user.email "email@example.com"
 git config --global init.defaultBranch main
-
+```
 ## 1 - Подготовка и проектирование интерфейсов интеграции
 #### Цель: разработать контракты взаимодействия между модулями и подготовить исходный код к объединению.
 #### Создайте решение (Solution) в Visual Studio, содержащее два проекта: библиотеку классов WarehouseLib и клиентское приложение ServiceApp.
